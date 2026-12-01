@@ -1,0 +1,21 @@
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* le blanc du dessin se fond dans le fond */
+  mix-blend-mode: multiply;
+}
+.attente {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+  border: 1.5px dashed #cfccc7;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.attente code {
+  font-size: 0.8rem;
+}

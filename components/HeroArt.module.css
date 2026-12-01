@@ -1,0 +1,44 @@
+/* Le dessin couvre tout l'écran, bord à bord. */
+.art {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* on garde le dôme entier en haut, on rogne plutôt l'eau en bas */
+  object-position: 50% 20%;
+  animation: apparition 1.4s ease both;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art img {
+    animation: none;
+  }
+}
+
+
+/* Mobile : le dessin passe sous l'intro, presque en entier (pas rogné en plein écran). */
+@media (max-width: 900px) {
+  .art {
+    position: relative;
+    inset: auto;
+    flex: none;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .art img {
+    object-position: 28% 50%;
+  }
+}

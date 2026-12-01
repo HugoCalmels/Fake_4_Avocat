@@ -1,0 +1,98 @@
+.footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Même largeur que le contenu des sections */
+.grille,
+.bas {
+  width: min(100% - 2 * var(--gutter), max(70vw, 1180px));
+  margin: 0 auto;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+  gap: 40px;
+  padding: clamp(32px, 3.5vw, 48px) 0 clamp(24px, 3vw, 36px);
+}
+
+.identite p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+.nom {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.titre {
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: var(--accent);
+}
+
+.bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.bas p {
+  margin: 0;
+}
+.demo {
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+.signature {
+  color: var(--text) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  .identite {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,143 @@
+.bouton {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 28px;
+  padding: 13px 22px;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.bouton:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.dialog {
+  width: min(560px, calc(100% - 32px));
+  padding: 28px;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
+}
+.dialog::backdrop {
+  background: rgb(20 20 22 / 0.45);
+}
+.tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+.titre {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.fermer {
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.etape {
+  margin: 22px 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.jours {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.jour,
+.heure {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.jour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.jour strong {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.heures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.heure {
+  padding: 10px 4px;
+  font-size: 0.9rem;
+}
+.heure:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.jour[aria-pressed="true"],
+.heure[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.jour[aria-pressed="true"] strong {
+  color: #fff;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.form input:not([type="checkbox"]) {
+  font: inherit;
+  padding: 11px 13px;
+  border: 1px solid #cfccc7;
+  border-radius: 4px;
+}
+.case {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.form .bouton {
+  margin-top: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+.ok p {
+  margin: 16px 0 0;
+}
+@media (max-width: 480px) {
+  .jours {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .heures {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.form input:focus {
+  outline: 2px solid var(--text);
+  outline-offset: 0;
+  border-color: var(--text);
+}

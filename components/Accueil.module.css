@@ -1,0 +1,389 @@
+.section {
+  padding: clamp(72px, 8vw, 140px) 0;
+}
+
+/* plus d'air entre le dessin du hero et la première section */
+.premiere {
+  padding-top: clamp(96px, 12vw, 200px);
+}
+
+.fond {
+  background: #f5f4f2;
+}
+
+/* Largeur du contenu : 70 % de l'écran sur grand écran, presque tout sur petit. */
+.contenu {
+  width: min(100% - 2 * var(--gutter), max(70vw, 1180px));
+  margin: 0 auto;
+}
+
+.sur {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sur::before {
+  content: "";
+  width: 40px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* Spécialité : illustration et liens, 50/50 */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+.inverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+}
+
+.inverse .illu {
+  order: 2;
+}
+
+.illu {
+  margin: 0;
+  /* dessins sur fond blanc : le blanc se fond dans le fond de la section.
+     Sur la figure (pas l'img) car le clip-path du dévoilement isole la figure. */
+  mix-blend-mode: multiply;
+}
+
+.illu img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.texte {
+  min-width: 0;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.colTitre {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.colTitre a {
+  text-decoration: none;
+}
+
+.colListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.colListe a {
+  display: block;
+  padding: 7px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.colTitre a:hover,
+.colListe a:hover {
+  color: var(--accent);
+}
+
+/* À propos : illustration verticale plus étroite */
+.portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+}
+
+.portrait .illu {
+  max-width: 440px;
+}
+
+.h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.h2 a {
+  text-decoration: none;
+}
+
+.h2 a:hover {
+  color: var(--accent);
+}
+
+.lead {
+  margin: 14px 0 0;
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 48ch;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .split,
+    .portrait {
+      grid-template-columns: 1fr;
+    }
+  .inverse .illu {
+      order: 0;
+    }
+  .illu,
+    .portrait .illu {
+      width: 100%;
+      max-width: none;
+    }
+  .colonnes {
+      grid-template-columns: 1fr 1fr;
+    }
+  .contact {
+      grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+  .colonnes {
+      grid-template-columns: 1fr;
+    }
+}
+
+.leadLarge {
+  margin: 16px 0 0;
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.reperes {
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.reperes dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.reperes dd {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .reperes {
+      grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 560px) {
+  .reperes {
+      grid-template-columns: 1fr !important;
+    }
+}
+
+/* Contact de l'accueil : formulaire à gauche, coordonnées à droite */
+.contact {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.coordContact {
+  margin: 0;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.coordContact dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.coordContact dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.grand {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.grand:hover {
+  color: var(--accent);
+}
+
+/* la carte remplit la hauteur restante : elle finit au niveau du bouton Envoyer */
+.colDroite {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gmap {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 28vw, 380px);
+  margin-top: clamp(40px, 5vw, 64px);
+  border: 0;
+  border-radius: 6px;
+  filter: grayscale(1) contrast(0.95);
+}
+
+.contact .colDroite {
+  align-self: stretch;
+}
+
+/* Pages catégorie : liste des situations, une ligne chacune */
+.situations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.situations li {
+  border-bottom: 1px solid var(--line);
+}
+
+.situation {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 24px;
+  align-items: baseline;
+  gap: 8px 40px;
+  padding: 24px 0;
+  text-decoration: none;
+}
+
+.situationTitre {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+
+.situationTexte {
+  color: var(--text-muted);
+}
+
+.fleche {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.situation:hover .situationTitre {
+  color: var(--accent);
+}
+
+.situation:hover .fleche {
+  transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .situation {
+      grid-template-columns: 1fr 24px;
+      padding: 18px 0;
+    }
+  .situationTexte {
+      grid-column: 1;
+    }
+  .fleche {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      align-self: center;
+    }
+}
+
+/* Mobile : téléphone et réservation avant le formulaire */
+@media (max-width: 900px) {
+  .contact .colDroite {
+    order: -1;
+  }
+}
+
+/* Mobile : toutes les illustrations au même format que le dessin du hero
+   (pleine largeur, 4:3). Le portrait est recadré sur le buste. */
+@media (max-width: 900px) {
+  .illu img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .portrait .illu img {
+    object-position: 50% 0%;
+  }
+}
+
+/* Mobile : chaque section commence par son titre, puis le dessin, puis le texte.
+   Évite deux dessins à la suite (dessin du hero, puis portrait). */
+@media (max-width: 900px) {
+  .split,
+  .portrait {
+    row-gap: 0;
+  }
+  .split .texte,
+  .portrait .texte {
+    display: contents;
+  }
+  .split .sur,
+  .split .h2,
+  .portrait .sur,
+  .portrait .h2 {
+    order: -2;
+  }
+  .split .illu,
+  .portrait .illu {
+    order: -1;
+    margin: 28px 0 8px;
+  }
+}

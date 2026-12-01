@@ -1,0 +1,106 @@
+:root {
+  --accent: #b5473a;
+  --ink: #3d3d43;
+  --ink-soft: #8a8a90;
+  --text: #1c1c1f;
+  --text-muted: #4a4a50;
+  --paper: #ffffff;
+  --line: #e4e2df;
+  --erreur: #c62828;
+  --gutter: clamp(20px, 5vw, 72px);
+  --content: 1280px;
+  --header-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title), system-ui, sans-serif;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--text);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Apparition au défilement (voir components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Illustrations : elles se dévoilent de gauche à droite, comme un dessin qu'on découvre. */
+.reveal .wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.6s cubic-bezier(0.6, 0.1, 0.2, 1) 0.15s;
+}
+.reveal-in .wipe {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Ancres (#a-propos, #contact) : ne pas passer sous la navbar fixe */
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+picture {
+  display: block;
+}
