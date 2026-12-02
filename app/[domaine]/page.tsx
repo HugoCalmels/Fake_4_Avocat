@@ -29,7 +29,7 @@ export default async function PageCategorie({ params }: { params: Promise<Params
   if (!c) notFound();
 
   return (
-    <Gabarit miettes={[{ label: c.titre }]} titre={c.titre} intro={c.tagline} visuel={<Illustration cat={c} sizes="30vw" eager />}>
+    <Gabarit miettes={[{ label: c.titre }]} titre={c.titre} intro={c.tagline} visuel={<Illustration cat={c} sizes="(max-width: 760px) 100vw, 420px" eager />}>
       <Cartes cat={c} />
       <Appel />
     </Gabarit>
