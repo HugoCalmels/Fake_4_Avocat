@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import s from "./Reservation.module.css";
 
 // Démo de réservation en ligne (aucune réservation réelle).
@@ -21,7 +21,9 @@ function prochainsJours(n: number) {
 
 export default function Reservation() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const jours = useMemo(() => prochainsJours(10), []);
+  // Calculés à l'ouverture (pas au rendu) : la page est générée à l'avance,
+  // la date du build ne doit pas différer de celle du visiteur.
+  const [jours, setJours] = useState<Date[]>([]);
   const [jour, setJour] = useState<number | null>(null);
   const [heure, setHeure] = useState<string | null>(null);
   const [confirme, setConfirme] = useState(false);
@@ -38,7 +40,10 @@ export default function Reservation() {
 
   return (
     <>
-      <button type="button" className={s.bouton} onClick={() => dialog.current?.showModal()}>
+      <button type="button" className={s.bouton} onClick={() => {
+          setJours(prochainsJours(10));
+          dialog.current?.showModal();
+        }}>
         Réserver un créneau en ligne
       </button>
 

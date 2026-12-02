@@ -277,6 +277,37 @@
   filter: grayscale(1) contrast(0.95);
 }
 
+.gmapAttente {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: #e9e7e3;
+  filter: none;
+  color: var(--text-muted);
+}
+.gmapAttente p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.gmapBouton {
+  padding: 12px 20px;
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.gmapBouton:hover {
+  background: var(--text);
+  color: #fff;
+}
+
 .contact .colDroite {
   align-self: stretch;
 }

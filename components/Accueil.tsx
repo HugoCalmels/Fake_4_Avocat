@@ -6,6 +6,7 @@ import FormulaireContact from "./FormulaireContact";
 import Reservation from "./Reservation";
 import Reveal from "./Reveal";
 import Dessin from "./Dessin";
+import CarteAcces from "./CarteAcces";
 import s from "./Accueil.module.css";
 
 // Liste des situations (pages catégorie) : une ligne = une situation = une page.
@@ -177,13 +178,7 @@ export function Contact({ page = false }: { page?: boolean }) {
           <Reservation />
           </div>
         </div>
-        <iframe
-          className={s.gmap}
-          title="Plan d'accès au cabinet, 12 rue des Filatiers à Toulouse"
-          src="https://maps.google.com/maps?q=12%20rue%20des%20Filatiers%2C%2031000%20Toulouse&z=16&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <CarteAcces adresse={`${rue}, ${cp} ${ville}`} />
       </div>
     </section>
   );

@@ -51,7 +51,7 @@ export default function MentionsLegales() {
 
         <h2>Cookies tiers</h2>
         <p>
-          Le plan d'accès est fourni par Google Maps, qui peut déposer ses propres cookies lorsque la carte s'affiche. Voir la politique de
+          Le plan d'accès est fourni par Google Maps, qui peut déposer ses propres cookies. La carte ne se charge que si vous cliquez sur « Afficher le plan ». Voir la politique de
           confidentialité de Google.
         </p>
 
